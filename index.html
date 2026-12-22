@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEMSA – Estimulación Magnética Transcraneal | San Juan</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --azul:    #0d4f8c;
+      --azul-cl: #1a7ec8;
+      --celeste: #4fb3e8;
+      --blanco:  #ffffff;
+      --gris-cl: #f4f7fb;
+      --gris:    #6b7a8d;
+      --texto:   #1a2535;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--texto);
+      background: var(--blanco);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 2.5rem;
+      background: var(--azul);
+      box-shadow: 0 2px 12px rgba(0,0,0,.25);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .nav-logo img {
+      height: 52px;
+      filter: drop-shadow(0 0 4px rgba(255,255,255,.3));
+    }
+    .nav-logo span {
+      color: var(--blanco);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      line-height: 1.3;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav a {
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .03em;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--celeste); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+      overflow: hidden;
+    }
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 3.5rem 4rem 5rem;
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-cl) 100%);
+      color: var(--blanco);
+    }
+    .hero-eyebrow {
+      font-size: .8rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--celeste);
+      margin-bottom: .8rem;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--celeste);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.8);
+      max-width: 440px;
+      margin-bottom: 2.2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: .8rem 2rem;
+      border-radius: 50px;
+      font-size: .95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    .btn-primary {
+      background: var(--celeste);
+      color: var(--blanco);
+    }
+    .hero-img {
+      position: relative;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--azul-cl) 0%, transparent 30%);
+    }
+
+    /* ── BADGE ── */
+    .badge-bar {
+      background: var(--celeste);
+      color: var(--blanco);
+      text-align: center;
+      padding: .7rem 1rem;
+      font-size: .88rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* ── SECCIONES GENÉRICAS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--azul-cl);
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--azul);
+      margin-bottom: 1rem;
+    }
+    .lead {
+      font-size: 1.05rem;
+      color: var(--gris);
+      max-width: 640px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── QUÉ ES EMT ── */
+    .about { background: var(--gris-cl); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .about-img img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(13,79,140,.18);
+    }
+    .about-text p {
+      color: var(--gris);
+      margin-bottom: 1rem;
+    }
+    .highlight-box {
+      background: var(--azul);
+      color: var(--blanco);
+      border-radius: 12px;
+      padding: 1.4rem 1.8rem;
+      margin-top: 1.5rem;
+    }
+    .highlight-box strong { color: var(--celeste); }
+
+    /* ── PATOLOGÍAS ── */
+    .patologias { background: var(--blanco); }
+    .pato-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .pato-card {
+      background: var(--gris-cl);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 1.6rem 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+      cursor: default;
+    }
+    .pato-card:hover {
+      border-color: var(--celeste);
+      box-shadow: 0 6px 24px rgba(79,179,232,.18);
+      transform: translateY(-3px);
+    }
+    .pato-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .pato-name {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--azul);
+    }
+    .pato-desc {
+      font-size: .8rem;
+      color: var(--gris);
+      margin-top: .2rem;
+    }
+
+    /* ── CÓMO FUNCIONA ── */
+    .proceso { background: var(--azul); color: var(--blanco); }
+    .proceso h2 { color: var(--blanco); }
+    .proceso .lead { color: rgba(255,255,255,.75); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      counter-reset: steps;
+    }
+    .step {
+      counter-increment: steps;
+      background: rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+    .step::before {
+      content: counter(steps, decimal-leading-zero);
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--celeste);
+      margin-bottom: .6rem;
+      line-height: 1;
+    }
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+      color: var(--blanco);
+    }
+    .step p { font-size: .88rem; color: rgba(255,255,255,.7); }
+
+    /* ── CONTACTO ── */
+    .contacto { background: var(--gris-cl); }
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contacto-info p { color: var(--gris); margin-bottom: .6rem; }
+    .contacto-info a { color: var(--azul-cl); text-decoration: none; font-weight: 600; }
+
+    /* docs list */
+    .docs-title {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--azul);
+      margin: 1.6rem 0 .8rem;
+    }
+    .docs-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .docs-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      background: var(--blanco);
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      box-shadow: 0 1px 6px rgba(13,79,140,.07);
+      font-size: .9rem;
+      color: var(--texto);
+    }
+    .docs-list li .doc-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+    .docs-list li .doc-label { font-weight: 600; }
+    .docs-list li .doc-note { font-size: .78rem; color: var(--gris); display: block; margin-top: .1rem; }
+
+    /* whatsapp CTA */
+    .wa-box {
+      background: var(--blanco);
+      border-radius: 18px;
+      padding: 2.2rem;
+      box-shadow: 0 4px 24px rgba(13,79,140,.10);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.2rem;
+    }
+    .wa-box .wa-logo { font-size: 3.5rem; line-height: 1; }
+    .wa-box h3 { font-size: 1.3rem; font-weight: 800; color: var(--azul); }
+    .wa-box p { font-size: .92rem; color: var(--gris); max-width: 320px; }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: #25D366;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: .9rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(37,211,102,.35);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.45); }
+    .btn-wa svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+    .wa-note {
+      font-size: .78rem;
+      color: var(--gris);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--texto);
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: .85rem;
+    }
+    footer strong { color: var(--celeste); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-img { height: 300px; }
+      .hero-text { padding: 3rem 1.5rem; }
+      .about-grid, .contacto-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="image1.png" alt="TEMSA logo" />
+    <span>Instituto de Neuromodulación<br>San Juan</span>
+  </div>
+  <ul>
+    <li><a href="#emt">¿Qué es la EMT?</a></li>
+    <li><a href="#patologias">Patologías</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Instituto de Neurociencias · San Juan</p>
+    <h1 class="hero-title">
+      <em>TEMSA</em><br>
+      Estimulación<br>Magnética<br>Transcraneal
+    </h1>
+    <p class="hero-sub">
+      Tecnología de neuromodulación no invasiva para el tratamiento de patologías neurológicas, psiquiátricas y del dolor.
+    </p>
+    <a href="#contacto" class="btn btn-primary">Pedir turno por WhatsApp</a>
+  </div>
+  <div class="hero-img">
+    <img src="image2.png" alt="Paciente recibiendo tratamiento de EMT" />
+  </div>
+</section>
+
+<div class="badge-bar">Instituto de Neuromodulación · San Juan</div>
+
+<!-- QUÉ ES EMT -->
+<section class="about" id="emt">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="image2.png" alt="Sesión de Estimulación Magnética Transcraneal" />
+      </div>
+      <div class="about-text">
+        <p class="section-label">¿Qué es la EMT?</p>
+        <h2>Estimulación Magnética Transcraneal</h2>
+        <p>
+          La Estimulación Magnética Transcraneal (EMT) es una técnica de neuromodulación no invasiva que utiliza pulsos magnéticos para estimular o inhibir regiones específicas del cerebro, sin necesidad de cirugía ni anestesia.
+        </p>
+        <p>
+          Mediante una bobina colocada sobre el cuero cabelludo, se generan campos magnéticos que inducen corrientes eléctricas en las neuronas, modulando su actividad de forma precisa y controlada.
+        </p>
+        <div class="highlight-box">
+          <strong>Sin dolor · Sin cirugía · Sin internación</strong><br>
+          Las sesiones duran entre 20 y 40 minutos, el paciente permanece sentado y puede retomar su actividad habitual de inmediato.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATOLOGÍAS -->
+<section class="patologias" id="patologias">
+  <div class="container">
+    <p class="section-label">Áreas de tratamiento</p>
+    <h2>Patologías que tratamos</h2>
+    <p class="lead">La EMT cuenta con evidencia científica para el abordaje de múltiples condiciones neurológicas y psiquiátricas.</p>
+    <div class="pato-grid">
+      <div class="pato-card">
+        <span class="pato-icon">🧠</span>
+        <div>
+          <div class="pato-name">Parkinson</div>
+          <div class="pato-desc">Mejora motora y reducción de temblores</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">⚡</span>
+        <div>
+          <div class="pato-name">Epilepsia</div>
+          <div class="pato-desc">Modulación de focos epileptógenos</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">🔵</span>
+        <div>
+          <div class="pato-name">Alzheimer</div>
+          <div class="pato-desc">Estimulación cognitiva y funcional</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">🫀</span>
+        <div>
+          <div class="pato-name">ACV</div>
+          <div class="pato-desc">Secuelas motrices y del lenguaje</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">🔥</span>
+        <div>
+          <div class="pato-name">Dolor Refractario</div>
+          <div class="pato-desc">Control del dolor crónico resistente</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">💢</span>
+        <div>
+          <div class="pato-name">Migraña</div>
+          <div class="pato-desc">Reducción de frecuencia e intensidad</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">🌀</span>
+        <div>
+          <div class="pato-name">Fibromialgia</div>
+          <div class="pato-desc">Modulación del dolor generalizado</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">😔</span>
+        <div>
+          <div class="pato-name">Depresión</div>
+          <div class="pato-desc">Protocolo TMS aprobado para TRD</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">🔗</span>
+        <div>
+          <div class="pato-name">Adicciones</div>
+          <div class="pato-desc">Apoyo neurológico en tratamiento</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">🍽️</span>
+        <div>
+          <div class="pato-name">T. Conducta Alimentaria</div>
+          <div class="pato-desc">Modulación de circuitos de control</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">🌈</span>
+        <div>
+          <div class="pato-name">Espectro Autista</div>
+          <div class="pato-desc">Mejora comunicativa y conductual</div>
+        </div>
+      </div>
+      <div class="pato-card">
+        <span class="pato-icon">🔄</span>
+        <div>
+          <div class="pato-name">TOC</div>
+          <div class="pato-desc">Trastorno Obsesivo-Compulsivo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <div class="container">
+    <p class="section-label" style="color:var(--celeste)">¿Cómo funciona?</p>
+    <h2>El proceso de tratamiento</h2>
+    <p class="lead">Un abordaje personalizado, seguro y basado en evidencia.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Consulta inicial</h3>
+        <p>Evaluación neurológica y psiquiátrica completa para definir indicación y protocolo.</p>
+      </div>
+      <div class="step">
+        <h3>Mapeo cerebral</h3>
+        <p>Identificación del área objetivo mediante neuronavegación o referencias anatómicas.</p>
+      </div>
+      <div class="step">
+        <h3>Sesiones de EMT</h3>
+        <p>Ciclo de sesiones (típicamente 20–30) de 20–40 min cada una, sentado y sin sedación.</p>
+      </div>
+      <div class="step">
+        <h3>Seguimiento</h3>
+        <p>Controles periódicos para evaluar respuesta y ajustar parámetros si es necesario.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="container">
+    <div class="contacto-grid">
+
+      <!-- izquierda: qué enviar -->
+      <div class="contacto-info">
+        <p class="section-label">Turnos por WhatsApp</p>
+        <h2>¿Cómo pedir tu turno?</h2>
+        <p>
+          Escribinos directamente por WhatsApp. Para agilizar la consulta, adjuntá la siguiente documentación junto con tu mensaje:
+        </p>
+
+        <p class="docs-title">Documentación requerida</p>
+        <ul class="docs-list">
+          <li>
+            <span class="doc-icon">👤</span>
+            <div>
+              <span class="doc-label">Datos personales</span>
+              <span class="doc-note">Nombre completo, DNI y fecha de nacimiento</span>
+            </div>
+          </li>
+          <li>
+            <span class="doc-icon">🩺</span>
+            <div>
+              <span class="doc-label">Motivo de consulta</span>
+              <span class="doc-note">Diagnóstico o síntoma principal por el que consultás</span>
+            </div>
+          </li>
+          <li>
+            <span class="doc-icon">📋</span>
+            <div>
+              <span class="doc-label">Historia clínica o derivación médica</span>
+              <span class="doc-note">Informe del médico tratante (si tenés)</span>
+            </div>
+          </li>
+          <li>
+            <span class="doc-icon">🧪</span>
+            <div>
+              <span class="doc-label">Estudios previos</span>
+              <span class="doc-note">RMN, EEG, neuropsicológicos u otros relevantes</span>
+            </div>
+          </li>
+          <li>
+            <span class="doc-icon">💊</span>
+            <div>
+              <span class="doc-label">Medicación actual</span>
+              <span class="doc-note">Nombre, dosis y frecuencia de cada medicamento</span>
+            </div>
+          </li>
+          <li>
+            <span class="doc-icon">🏥</span>
+            <div>
+              <span class="doc-label">Obra social / prepaga</span>
+              <span class="doc-note">Cobertura médica (si aplica)</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- derecha: botón WhatsApp -->
+      <div>
+        <div class="wa-box">
+          <div class="wa-logo">💬</div>
+          <h3>Escribinos por WhatsApp</h3>
+          <p>
+            Hacé clic en el botón, se abrirá una conversación con un mensaje de bienvenida. Solo adjuntá los documentos indicados y te respondemos a la brevedad.
+          </p>
+          <a
+            class="btn-wa"
+            href="https://wa.me/5426XXXXXXXX?text=Hola%2C%20quiero%20pedir%20un%20turno%20en%20TEMSA.%20Les%20adjunto%20mi%20documentaci%C3%B3n."
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Pedir turno por WhatsApp
+          </a>
+          <span class="wa-note">⏰ Respondemos en horario de atención · Lun a Vie 8–18 h</span>
+
+          <div style="margin-top:1.5rem; border-top: 1px solid #e5eaf2; padding-top:1.5rem; width:100%;">
+            <p style="font-size:.82rem; color:var(--gris); text-align:center; margin-bottom:.5rem;">También podés contactarnos por</p>
+            <p style="text-align:center; font-size:.9rem;">
+              📞 <a href="tel:+54264000000" style="color:var(--azul-cl);font-weight:600;">+54 264 000-0000</a>
+            </p>
+          </div>
+
+          <img src="image1.png" alt="TEMSA logo" style="max-width:120px; margin-top:.5rem; opacity:.85;" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>TEMSA · Instituto de Neuromodulación San Juan</strong><br>
+  Estimulación Magnética Transcraneal · Instituto de Neurociencias<br>
+  <span style="font-size:.78rem;margin-top:.4rem;display:block">Boceto — versión en desarrollo</span>
+</footer>
+
+</body>
+</html>
